@@ -1,0 +1,974 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET & ROOT ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ipuc-blue:       #00338D;
+  --ipuc-cyan:       #009FDA;
+  --ipuc-gold:       #F0AB00;
+  --ipuc-blue-dark:  #002370;
+  --ipuc-blue-light: #EEF4FF;
+  --ipuc-cyan-light: #E6F6FD;
+  --ipuc-gold-light: #FFF8E1;
+
+  --surface-0:  #F2F5FB;
+  --surface-1:  #FFFFFF;
+  --surface-2:  #F8FAFD;
+  --border:     #DDE3EF;
+  --border-strong: #C5CEDF;
+  --border-accent: var(--ipuc-blue);
+
+  --text-primary:   #111827;
+  --text-secondary: #4B5563;
+  --text-muted:     #9CA3AF;
+
+  --fill-success: #16A34A;
+  --fill-warning: #D97706;
+  --fill-danger:  #DC2626;
+  --fill-accent:  var(--ipuc-blue);
+  --on-accent:    #FFFFFF;
+  --on-success:   #FFFFFF;
+  --on-warning:   #FFFFFF;
+  --on-danger:    #FFFFFF;
+
+  --bg-success:   #DCFCE7;
+  --bg-warning:   #FEF3C7;
+  --bg-danger:    #FEE2E2;
+
+  --text-success: #15803D;
+  --text-warning: #B45309;
+  --text-danger:  #B91C1C;
+
+  --border-success: #86EFAC;
+  --border-warning: #FCD34D;
+  --border-danger:  #FCA5A5;
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 16px rgba(0,51,141,.10), 0 2px 4px rgba(0,51,141,.05);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--surface-0);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: linear-gradient(135deg, var(--ipuc-blue-dark) 0%, var(--ipuc-blue) 55%, #0055B8 100%);
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-bottom: none;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -30px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(0,159,218,.22) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; left: 25%;
+  width: 170px; height: 170px;
+  background: radial-gradient(circle, rgba(240,171,0,.13) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.header-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(240,171,0,.18);
+  border: 1px solid rgba(240,171,0,.38);
+  color: var(--ipuc-gold);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  position: relative; z-index: 1;
+}
+.header h1 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+  position: relative; z-index: 1;
+}
+.header p {
+  font-size: 12px;
+  color: rgba(255,255,255,.62);
+  margin-top: 5px;
+  position: relative; z-index: 1;
+  letter-spacing: 0.01em;
+}
+
+/* ===== TABS ===== */
+.tabs {
+  display: flex;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  padding: 0 1.25rem;
+}
+.tab {
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+  font-family: var(--font-sans);
+}
+.tab.active { color: var(--ipuc-blue); border-bottom-color: var(--ipuc-blue); font-weight: 600; }
+.tab:hover:not(.active) { color: var(--text-primary); }
+
+/* ===== VIEWS ===== */
+.view { display: none; padding: 1.25rem 1.5rem; }
+.view.active { display: block; }
+
+/* ===== ACTION ROW ===== */
+.action-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+select.cong-selector {
+  font-size: 13px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+select.cong-selector:focus {
+  outline: none;
+  border-color: var(--ipuc-blue);
+  box-shadow: 0 0 0 3px rgba(0,51,141,.1);
+}
+
+.add-cong-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--text-primary);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s;
+}
+.add-cong-btn:hover {
+  background: var(--ipuc-blue-light);
+  border-color: var(--ipuc-blue);
+  color: var(--ipuc-blue);
+}
+
+.export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  background: var(--ipuc-blue);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,51,141,.28);
+  transition: all 0.15s;
+}
+.export-btn:hover {
+  background: var(--ipuc-blue-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0,51,141,.35);
+}
+
+/* ===== META GRID ===== */
+.meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1.25rem;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--ipuc-gold);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+.meta-field label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 5px;
+}
+.meta-field input {
+  width: 100%;
+  padding: 7px 11px;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-0);
+  color: var(--text-primary);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.meta-field input:focus {
+  outline: none;
+  border-color: var(--ipuc-cyan);
+  box-shadow: 0 0 0 3px rgba(0,159,218,.12);
+  background: var(--surface-1);
+}
+.meta-field input::placeholder { color: var(--text-muted); }
+
+/* ===== BLOQUE HEADER ===== */
+.bloque-header {
+  background: linear-gradient(90deg, var(--ipuc-blue) 0%, #1A56C4 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  margin: 1.25rem 0 0.5rem;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(0,51,141,.2);
+}
+
+/* ===== HEADER ROW ===== */
+.header-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--ipuc-blue-light);
+  border-radius: var(--radius);
+  margin-bottom: 4px;
+}
+.crit-col-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--ipuc-blue);
+  text-align: center;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* ===== CRITERIO ROW ===== */
+.criterio {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto auto;
+  gap: 8px;
+  align-items: start;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-1);
+  transition: background 0.1s;
+}
+.criterio:last-child { border-bottom: none; }
+.criterio:hover { background: #FAFBFE; }
+
+.crit-info { min-width: 0; }
+.crit-num {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--ipuc-cyan);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.crit-name {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.45;
+  margin: 3px 0;
+  font-weight: 500;
+}
+.crit-ref {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ===== RADIO BUTTONS ===== */
+.radio-group { display: flex; gap: 3px; }
+.radio-btn {
+  font-size: 11px;
+  padding: 4px 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  background: var(--surface-0);
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  transition: all 0.12s;
+}
+.radio-btn:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0,0,0,.08); }
+
+.radio-btn.cumple   { border-color: var(--border-success); color: var(--text-success); background: var(--bg-success); }
+.radio-btn.parcial  { border-color: var(--border-warning); color: var(--text-warning); background: var(--bg-warning); }
+.radio-btn.nocumple { border-color: var(--border-danger);  color: var(--text-danger);  background: var(--bg-danger); }
+.radio-btn.na       { border-color: var(--border);         color: var(--text-muted);   background: var(--surface-1); }
+
+.radio-btn.selected-cumple   { background: var(--fill-success); color: #FFF; border-color: var(--fill-success); font-weight: 700; box-shadow: 0 2px 6px rgba(22,163,74,.3); }
+.radio-btn.selected-parcial  { background: var(--fill-warning); color: #FFF; border-color: var(--fill-warning); font-weight: 700; box-shadow: 0 2px 6px rgba(217,119,6,.3); }
+.radio-btn.selected-nocumple { background: var(--fill-danger);  color: #FFF; border-color: var(--fill-danger);  font-weight: 700; box-shadow: 0 2px 6px rgba(220,38,38,.3); }
+.radio-btn.selected-na       { background: #E5E7EB; color: #6B7280; border-color: #9CA3AF; font-weight: 700; }
+
+/* ===== NOTES ===== */
+.crit-notes { grid-column: 1 / -1; padding-top: 4px; }
+.notes-input {
+  width: 100%;
+  font-size: 12px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-0);
+  color: var(--text-secondary);
+  resize: vertical;
+  min-height: 30px;
+  font-family: var(--font-sans);
+  transition: border-color 0.15s;
+}
+.notes-input:focus {
+  outline: none;
+  border-color: var(--ipuc-cyan);
+  box-shadow: 0 0 0 2px rgba(0,159,218,.1);
+  background: var(--surface-1);
+}
+.notes-input::placeholder { color: var(--text-muted); font-style: italic; }
+
+/* ===== SCORE BADGE ===== */
+.score-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.score-alto  { background: var(--bg-success); color: var(--text-success); }
+.score-medio { background: var(--bg-warning); color: var(--text-warning); }
+.score-bajo  { background: var(--bg-danger);  color: var(--text-danger); }
+.score-na    { background: var(--surface-0);  color: var(--text-muted); }
+
+/* ===== FINAL RESULT ===== */
+.final-result {
+  text-align: center;
+  padding: 2rem 1.5rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--surface-1) 0%, var(--ipuc-blue-light) 100%);
+  box-shadow: var(--shadow-md);
+  margin-top: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.final-result::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ipuc-blue), var(--ipuc-cyan), var(--ipuc-gold));
+}
+.final-result .pct {
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--ipuc-blue);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.final-result .estado { font-size: 15px; margin-top: 10px; }
+
+/* ===== METRICS ===== */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+.metric {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.metric:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.metric .label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+.metric .value { font-size: 24px; font-weight: 800; color: var(--text-primary); }
+.metric .sub   { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+/* ===== SUMMARY CARD ===== */
+.summary-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ipuc-blue);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ipuc-gold);
+  display: inline-block;
+}
+
+/* ===== CONG LIST ===== */
+.cong-list {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.cong-header {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ipuc-blue);
+  padding: 10px 14px;
+  background: var(--ipuc-blue-light);
+}
+.cong-row {
+  display: grid;
+  grid-template-columns: auto 1fr repeat(4, 80px) 100px;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  background: var(--surface-1);
+  transition: background 0.1s;
+}
+.cong-row:last-child { border-bottom: none; }
+.cong-row:hover { background: var(--surface-0); }
+
+/* ===== PROGRESS BAR ===== */
+.progress-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-0);
+  overflow: hidden;
+  width: 100px;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* ===== BLOQUE TABLE ===== */
+.bloque-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.bloque-table th {
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ipuc-blue);
+  border-bottom: 1px solid var(--border);
+  background: var(--ipuc-blue-light);
+}
+.bloque-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.bloque-table tr:last-child td { border-bottom: none; }
+.bloque-table tr:hover td { background: var(--surface-0); }
+
+/* ===== SR-ONLY ===== */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); border: 0;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--surface-0); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ipuc-blue); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .meta-grid { grid-template-columns: 1fr; }
+  .criterio { grid-template-columns: 1fr; }
+  .header h1 { font-size: 15px; }
+  .final-result .pct { font-size: 40px; }
+  .view { padding: 1rem; }
+}
+</style>
+
+<h2 class="sr-only">Sistema de auditoría de redes sociales IPUC Distrito 34 — 93 criterios por congregación</h2>
+
+<div class="header">
+  <h1>IPUC Distrito 34 — auditoría de redes sociales</h1>
+  <p>Basado en Manual IC 2015 · Manual Digital 2017 · Lineamientos Corporativos 2023</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showView('auditoria')">Auditar congregación</button>
+  <button class="tab" onclick="showView('resumen')">Resumen general</button>
+</div>
+
+<div id="view-auditoria" class="view active">
+  <div class="action-row">
+    <select class="cong-selector" id="cong-selector" onchange="loadCong(this.value)">
+      <option value="C1_Bastidas">C1_Bastidas — IPUC Bastidas Santa Marta</option>
+      <option value="C2_Centro">C2_Centro — IPUC Centro Santa Marta</option>
+      <option value="C3_Mamatoco">C3_Mamatoco — IPUC Mamatoco</option>
+    </select>
+    <button class="add-cong-btn" onclick="addCong()"><i class="ti ti-plus" aria-hidden="true"></i> Nueva congregación</button>
+    <button class="export-btn" onclick="exportarJSON()"><i class="ti ti-download" aria-hidden="true"></i> Exportar datos</button>
+  </div>
+
+  <div class="meta-grid">
+    <div class="meta-field"><label>Zona</label><input type="text" id="m-zona" placeholder="Ej: Norte" oninput="saveMeta()"></div>
+    <div class="meta-field"><label>Congregación</label><input type="text" id="m-cong" placeholder="Ej: IPUC Bastidas Santa Marta" oninput="saveMeta()"></div>
+    <div class="meta-field"><label>Pastor / encargado</label><input type="text" id="m-pastor" placeholder="Nombre completo" oninput="saveMeta()"></div>
+    <div class="meta-field"><label>Auditor / fecha</label><input type="text" id="m-auditor" placeholder="Nombre · DD/MM/AAAA" oninput="saveMeta()"></div>
+    <div class="meta-field"><label>Tipo FB</label><input type="text" id="m-fb" placeholder="Página / Perfil / Grupo / N/A" oninput="saveMeta()"></div>
+    <div class="meta-field"><label>Instagram</label><input type="text" id="m-ig" placeholder="@usuario o N/A" oninput="saveMeta()"></div>
+    <div class="meta-field" style="grid-column:1/-1"><label>YouTube</label><input type="text" id="m-yt" placeholder="URL del canal o N/A" oninput="saveMeta()"></div>
+  </div>
+
+  <div id="criterios-container"></div>
+
+  <div class="final-result" id="final-result" style="margin-top:1.5rem">
+    <div class="pct" id="final-pct">—</div>
+    <div class="estado" id="final-estado">Sin datos aún</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:1rem">
+      <div class="metric"><div class="label">Facebook</div><div class="value" id="pct-fb">—</div></div>
+      <div class="metric"><div class="label">Instagram</div><div class="value" id="pct-ig">—</div></div>
+      <div class="metric"><div class="label">YouTube</div><div class="value" id="pct-yt">—</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="view-resumen" class="view">
+  <div class="section-title">Resumen general — todas las congregaciones</div>
+  <div id="resumen-content"></div>
+  <button class="export-btn" style="margin-top:1rem" onclick="sendPrompt('Genera un informe ejecutivo en español basado en estos datos de auditoría del IPUC Distrito 34 con recomendaciones por congregación ↗')"><i class="ti ti-chart-bar" aria-hidden="true"></i> Generar informe ejecutivo ↗</button>
+</div>
+
+<script>
+const BLOQUES = [
+  {emoji:'🏷️', nombre:'Bloque 1 — Identidad y nomenclatura', rango:[1,10]},
+  {emoji:'🖼️', nombre:'Bloque 2 — Logosímbolo y branding', rango:[11,20]},
+  {emoji:'📣', nombre:'Bloque 3 — Contenido y publicaciones', rango:[21,32]},
+  {emoji:'👥', nombre:'Bloque 4 — Comunidad e interacción', rango:[33,42]},
+  {emoji:'📺', nombre:'Bloque 5 — Plataformas específicas', rango:[43,52]},
+  {emoji:'⚙️', nombre:'Bloque 6 — Profesionalización y gestión', rango:[53,62]},
+  {emoji:'📻', nombre:'Bloque 7 — Radio', rango:[63,80], igNA:true, ytNA:true},
+  {emoji:'🎬', nombre:'Bloque 8 — Audiovisual', rango:[81,93]},
+];
+
+const CRITERIOS = [
+  [1,'Tipo de cuenta correcto (Página institucional)','MD2017 p.5 | IC2015 p.61'],
+  [2,'Nombre usa formato IPUC [sede] [ciudad]','MD2017 p.5 | IC2015 p.22-24'],
+  [3,'@usuario coherente con nombre institucional','MD2017 p.6'],
+  [4,'Mismo nombre/usuario en las 3 redes (FB, IG, YT)','MD2017 p.5'],
+  [5,"Categoría configurada como 'Organización religiosa'",'MD2017 p.5'],
+  [6,'URL permanente (no link /share/ temporal)','MD2017 p.6'],
+  [7,'Descripción/bio institucional completa','MD2017 p.6'],
+  [8,'Información de contacto actualizada','MD2017 p.6'],
+  [9,'Enlace oficial vinculado (www.ipuc.org.co o WhatsApp)','MD2017 p.3 | IC2015 p.24'],
+  [10,'Solo UNA cuenta por red social por congregación','MD2017 p.5'],
+  [11,'Foto de perfil usa el logosímbolo oficial sin modificar','MD2017 p.6 | IC2015 p.15'],
+  [12,'Logosímbolo no está recortado, modificado ni deformado','IC2015 p.17-19 | PDFcorp'],
+  [13,'No hay elementos sobrepuestos al logosímbolo','IC2015 p.17'],
+  [14,'No se usan logos propios ni versiones adaptadas','IC2015 p.19 | PDFcorp'],
+  [15,'Colores institucionales correctos (Azul #00338D / Cyan #009FDA / Dorado #F0AB00)','IC2015 p.14 | PDFcorp'],
+  [16,'Tipografía Myriad Pro en el logosímbolo','IC2015 p.13'],
+  [17,'Portada/banner sigue parámetros del manual','IC2015 p.22 | MD2017 p.8-9'],
+  [18,"Portada incluye el versículo 'Un Señor, una fe, un bautismo'",'IC2015 p.12'],
+  [19,'Material gráfico propio (no copiado de internet)','MD2017 p.9'],
+  [20,'Máximo 2 fuentes tipográficas en publicaciones','MD2017 p.9 | IC2015 p.13'],
+  [21,'Frecuencia activa de publicación (mín. 2-3 veces/semana)','MD2017 p.11'],
+  [22,'Contenido evangélico, informativo y edificante','MD2017 p.12'],
+  [23,'Calidad visual de las publicaciones (alta resolución)','MD2017 p.9,12'],
+  [24,'Ortografía y redacción correctas','MD2017 p.12'],
+  [25,'Textos bíblicos correctamente citados y verificados','MD2017 p.12,14'],
+  [26,'No se comparten cadenas, rumores ni fuentes dudosas','MD2017 p.14'],
+  [27,'Cuidado especial con imágenes de menores de edad','MD2017 p.14'],
+  [28,'Se citan autores y fuentes de artículos publicados','MD2017 p.14'],
+  [29,'Uso de hashtags institucionales (#IPUC #D34)','MD2017 p.12'],
+  [30,'Diseños variados (no siempre el mismo template con texto cambiado)','MD2017 p.12'],
+  [31,'No se publican fotos que denigren la dignidad de personas','MD2017 p.12'],
+  [32,'Lenguaje institucional — no hablar a título personal','MD2017 p.5 | IC2015 p.61'],
+  [33,'Sigue la cuenta oficial IPUC nacional','MD2017 p.11'],
+  [34,'Sigue cuentas de otras congregaciones del distrito','MD2017 p.11'],
+  [35,'Sigue líderes institucionales y DECOM distrital','MD2017 p.11'],
+  [36,'Responde comentarios y mensajes en tiempo razonable','MD2017 p.10'],
+  [37,'Actitud sensata ante comentarios negativos','MD2017 p.14'],
+  [38,'Publica eventos con información completa (fecha, hora, lugar)','MD2017 p.11'],
+  [39,'Transmite cultos o eventos en vivo (al menos ocasionalmente)','MD2017 p.12'],
+  [40,'Etiqueta a instituciones y líderes en publicaciones pertinentes','MD2017 p.13'],
+  [41,'Involucra al pastor en publicaciones digitales','MD2017 p.11'],
+  [42,'Fomenta que los miembros reaccionen, comenten y compartan','MD2017 p.13'],
+  [43,'FACEBOOK: Es página institucional (no perfil personal)','MD2017 p.5 | IC2015 p.61'],
+  [44,'FACEBOOK: No es grupo (los grupos son espacios informales)','MD2017 p.5'],
+  [45,'FACEBOOK: Eventos creados correctamente con información completa','MD2017 p.11'],
+  [46,'INSTAGRAM: Bio optimizada con descripción + enlace + highlights','MD2017 p.6'],
+  [47,'INSTAGRAM: Highlights organizados por categoría','MD2017 p.6'],
+  [48,'INSTAGRAM: Reels activos (contenido en video corto)','MD2017 p.12'],
+  [49,'YOUTUBE: Canal correcto (no es perfil personal)','MD2017 p.6'],
+  [50,'YOUTUBE: Banner institucional con identidad IPUC','IC2015 p.22 | MD2017 p.8'],
+  [51,'YOUTUBE: Miniaturas de videos consistentes y de calidad','MD2017 p.9'],
+  [52,'YOUTUBE: Playlists organizadas (Cultos, Eventos, Series)','MD2017 p.12'],
+  [53,'Administrado por persona idónea con criterio institucional','MD2017 p.10 | IC2015 p.61'],
+  [54,'El pastor conoce y aprueba los contenidos publicados','MD2017 p.10 | IC2015 p.61'],
+  [55,'Uso de linktree o enlace organizado','MD2017 p.6'],
+  [56,'Configuración pública adecuada (perfil visible, sin restricciones)','MD2017 p.11'],
+  [57,'Uso de Meta Business Suite o YouTube Studio','MD2017 p.10'],
+  [58,'Consistencia de marca entre todas las redes','MD2017 p.5 | IC2015 p.22'],
+  [59,'Existe un plan o calendario de contenidos','MD2017 p.11'],
+  [60,'Información revisada antes de publicar','MD2017 p.16'],
+  [61,'No se usa la imagen IPUC para fines comerciales o personales','MD2017 p.14 | IC2015 p.6'],
+  [62,'Prioridad a contenido propio sobre contenido copiado/replicado','MD2017 p.9,12'],
+  [63,'Propósito radial: evangelización y edificación','Manual Radio — Políticas p.1'],
+  [64,'Locutor cuenta con recomendación pastoral','Manual Radio — Políticas p.1'],
+  [65,'Buen testimonio cristiano del locutor','Manual Radio — Ética del Locutor'],
+  [66,'Lenguaje claro, sencillo y veraz','Manual Radio — Lenguaje Radial'],
+  [67,'Se evitan polémicas religiosas o políticas','Manual Radio — Ética del Locutor'],
+  [68,'No hay protagonismo personal del locutor','Manual Radio — Ética del Locutor'],
+  [69,'Todo material es revisado antes de emitirse','Manual Radio — Políticas p.1'],
+  [70,'La música cumple principios bíblicos y doctrinales','Manual Radio — Políticas p.1'],
+  [71,'Programa dirigido por director con criterio institucional','Manual Radio — Estructura'],
+  [72,'Equipo de programación con roles definidos','Manual Radio — Estructura'],
+  [73,'Efectos sonoros aportan realismo y refuerzan el mensaje','Manual Radio — Lenguaje Radial'],
+  [74,'Se cumple preproducción (guion, objetivo, audiencia)','Manual Radio — Producción Radial'],
+  [75,'Se cumple postproducción (evaluación y mejora continua)','Manual Radio — Producción Radial'],
+  [76,'Formatos radiales variados y con fines institucionales','Manual Radio — Formatos Radiales'],
+  [77,'Técnica de locución adecuada (respiración, postura, vocalización)','Manual Radio — Locución'],
+  [78,'Producción cumple manuales institucionales IPUC vigentes','Manual Radio — Imagen Institucional'],
+  [79,'Se define público objetivo antes de producir','Manual Audiovisual — Diseño'],
+  [80,'Comunicar es prioridad sobre decorar','Manual Audiovisual — Diseño/Reglas'],
+  [81,'Máximo dos familias tipográficas en el material','Manual Audiovisual — Tipografía'],
+  [82,'Uso correcto de mayúsculas según normas ortográficas','Manual Audiovisual — Tipografía'],
+  [83,"Se aplica el principio 'menos es más'",'Manual Audiovisual — Principio clave'],
+  [84,'Legibilidad adecuada (contraste, márgenes, líneas claras)','Manual Audiovisual — Legibilidad'],
+  [85,'Imágenes apoyan misión y visión institucional','Manual Audiovisual — Fotografías'],
+  [86,'Se respetan derechos de imagen y derechos de autor','Manual Audiovisual — Fotografías'],
+  [87,'Calidad técnica adecuada (resolución, formato, tamaño)','Manual Audiovisual — Calidad Técnica'],
+  [88,'Contenido veraz, exacto e imparcial','Manual Audiovisual — Principios Contenido'],
+  [89,'Independencia política y comercial del contenido','Manual Audiovisual — Principios Contenido'],
+  [90,'Respeto a la intimidad de las personas','Manual Audiovisual — Principios Contenido'],
+  [91,'Colores institucionales usados cuando corresponde','Manual Audiovisual — Diseño/Color'],
+  [92,'Estructura dramática del contenido audiovisual','Manual Audiovisual — Estructura'],
+  [93,'Material audiovisual archivado y catalogado','Manual Audiovisual — Gestión'],
+];
+
+let state = {};
+let currentCong = 'C1_Bastidas';
+const congList = ['C1_Bastidas','C2_Centro','C3_Mamatoco'];
+
+function initState(cong) {
+  if (!state[cong]) {
+    state[cong] = {meta:{zona:'',cong:'',pastor:'',auditor:'',fb:'',ig:'',yt:''},
+      respuestas: {}};
+    CRITERIOS.forEach(([n]) => {
+      state[cong].respuestas[n] = {fb:'',ig:'',yt:'',notas:''};
+    });
+  }
+}
+
+function showView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelector(`.tab[onclick="showView('${v}')"]`).classList.add('active');
+  if (v==='resumen') renderResumen();
+}
+
+function getBloque(n) {
+  return BLOQUES.find(b => n >= b.rango[0] && n <= b.rango[1]);
+}
+
+function radioVal(v) {
+  if (v==='✔') return 1;
+  if (v==='⚠') return 0.5;
+  if (v==='✘') return 0;
+  return null; // N/A or empty
+}
+
+function calcPct(scores) {
+  const valid = scores.filter(s => s !== null);
+  if (!valid.length) return null;
+  return Math.round((valid.reduce((a,b)=>a+b,0)/valid.length)*100);
+}
+
+function estadoLabel(pct) {
+  if (pct === null) return {txt:'Sin datos',cls:'score-na'};
+  if (pct >= 80) return {txt:'🟢 Alto',cls:'score-alto'};
+  if (pct >= 60) return {txt:'🟡 Medio',cls:'score-medio'};
+  return {txt:'🔴 Bajo',cls:'score-bajo'};
+}
+
+function renderRadioGroup(n, plat, val) {
+  const opts = [{v:'✔',cls:'cumple',lbl:'✔'},{v:'⚠',cls:'parcial',lbl:'⚠'},{v:'✘',cls:'nocumple',lbl:'✘'},{v:'N/A',cls:'na',lbl:'N/A'}];
+  return opts.map(o => {
+    const isSel = val === o.v;
+    const selCls = isSel ? 'selected-'+o.cls : '';
+    return `<button class="radio-btn ${o.cls} ${selCls}" onclick="setVal(${n},'${plat}','${o.v}')">${o.lbl}</button>`;
+  }).join('');
+}
+
+function renderCriterios() {
+  const c = state[currentCong];
+  let html = '';
+  let lastBloque = -1;
+  CRITERIOS.forEach(([n, nombre, ref]) => {
+    const b = getBloque(n);
+    const bIdx = BLOQUES.indexOf(b);
+    if (bIdx !== lastBloque) {
+      lastBloque = bIdx;
+      html += `<div class="bloque-header">${b.emoji} ${b.nombre}</div>`;
+      html += `<div class="header-row"><div style="font-size:11px;color:var(--text-secondary)">Criterio</div><div class="crit-col-label">Facebook</div><div class="crit-col-label">Instagram</div><div class="crit-col-label">YouTube</div><div class="crit-col-label">Prom.</div></div>`;
+    }
+    const r = c.respuestas[n];
+    const fb = r.fb, ig = r.ig, yt = r.yt;
+    const scores = [radioVal(fb), b.igNA?null:radioVal(ig), b.ytNA?null:radioVal(yt)];
+    const prom = calcPct(scores.filter((_,i)=> i===0 || (!b.igNA && i===1) || (!b.ytNA && i===2)));
+    const est = estadoLabel(prom);
+
+    const fbGroup = b.fbNA ? '<span style="font-size:11px;color:var(--text-muted)">N/A</span>' : `<div class="radio-group">${renderRadioGroup(n,'fb',fb)}</div>`;
+    const igGroup = b.igNA ? '<span style="font-size:11px;color:var(--text-muted)">N/A</span>' : `<div class="radio-group">${renderRadioGroup(n,'ig',ig)}</div>`;
+    const ytGroup = b.ytNA ? '<span style="font-size:11px;color:var(--text-muted)">N/A</span>' : `<div class="radio-group">${renderRadioGroup(n,'yt',yt)}</div>`;
+
+    html += `<div class="criterio">
+      <div class="crit-info"><div class="crit-num">#${n}</div><div class="crit-name">${nombre}</div><div class="crit-ref">${ref}</div></div>
+      <div>${fbGroup}</div>
+      <div>${igGroup}</div>
+      <div>${ytGroup}</div>
+      <div style="text-align:center"><span class="score-badge ${est.cls}">${prom !== null ? prom+'%' : '—'}</span></div>
+      <div class="crit-notes"><input class="notes-input" type="text" placeholder="Notas..." value="${(r.notas||'').replace(/"/g,'&quot;')}" oninput="setNota(${n},this.value)"></div>
+    </div>`;
+  });
+  document.getElementById('criterios-container').innerHTML = html;
+  updateFinal();
+}
+
+function setVal(n, plat, val) {
+  const r = state[currentCong].respuestas[n];
+  r[plat] = r[plat] === val ? '' : val;
+  saveToDB();
+  renderCriterios();
+}
+
+function setNota(n, val) {
+  state[currentCong].respuestas[n].notas = val;
+  saveToDB();
+}
+
+function updateFinal() {
+  const c = state[currentCong];
+  const fbScores=[], igScores=[], ytScores=[];
+  CRITERIOS.forEach(([n]) => {
+    const r = c.respuestas[n];
+    const b = getBloque(n);
+    if (!b.fbNA) fbScores.push(radioVal(r.fb));
+    if (!b.igNA) igScores.push(radioVal(r.ig));
+    if (!b.ytNA) ytScores.push(radioVal(r.yt));
+  });
+  const pfb = calcPct(fbScores), pig = calcPct(igScores), pyt = calcPct(ytScores);
+  const allValid = [pfb,pig,pyt].filter(x=>x!==null);
+  const general = allValid.length ? Math.round(allValid.reduce((a,b)=>a+b,0)/allValid.length) : null;
+  const est = estadoLabel(general);
+  document.getElementById('final-pct').textContent = general !== null ? general+'%' : '—';
+  document.getElementById('final-estado').innerHTML = `<span class="score-badge ${est.cls}">${est.txt}</span>`;
+  document.getElementById('pct-fb').textContent = pfb !== null ? pfb+'%' : '—';
+  document.getElementById('pct-ig').textContent = pig !== null ? pig+'%' : '—';
+  document.getElementById('pct-yt').textContent = pyt !== null ? pyt+'%' : '—';
+}
+
+function loadMeta() {
+  const m = state[currentCong].meta;
+  document.getElementById('m-zona').value = m.zona||'';
+  document.getElementById('m-cong').value = m.cong||'';
+  document.getElementById('m-pastor').value = m.pastor||'';
+  document.getElementById('m-auditor').value = m.auditor||'';
+  document.getElementById('m-fb').value = m.fb||'';
+  document.getElementById('m-ig').value = m.ig||'';
+  document.getElementById('m-yt').value = m.yt||'';
+}
+
+function saveMeta() {
+  const m = state[currentCong].meta;
+  m.zona = document.getElementById('m-zona').value;
+  m.cong = document.getElementById('m-cong').value;
+  m.pastor = document.getElementById('m-pastor').value;
+  m.auditor = document.getElementById('m-auditor').value;
+  m.fb = document.getElementById('m-fb').value;
+  m.ig = document.getElementById('m-ig').value;
+  m.yt = document.getElementById('m-yt').value;
+  saveToDB();
+}
+
+function loadCong(cong) {
+  currentCong = cong;
+  initState(cong);
+  loadFromDB();
+  loadMeta();
+  renderCriterios();
+}
+
+function addCong() {
+  const nombre = prompt('Código de la nueva congregación (ej: C4_Taganga):');
+  if (!nombre || !nombre.trim()) return;
+  const cod = nombre.trim().replace(/'/g,'');
+  if (congList.includes(cod)) { alert('Esa congregación ya existe.'); return; }
+  congList.push(cod);
+  const sel = document.getElementById('cong-selector');
+  const opt = document.createElement('option');
+  opt.value = cod; opt.textContent = cod;
+  sel.appendChild(opt);
+  sel.value = cod;
+  loadCong(cod);
+}
+
+function getCongScore(cong) {
+  if (!state[cong]) return {fb:null,ig:null,yt:null,general:null};
+  const c = state[cong];
+  const fbS=[],igS=[],ytS=[];
+  CRITERIOS.forEach(([n]) => {
+    const r = c.respuestas[n];
+    const b = getBloque(n);
+    if (!b.fbNA) fbS.push(radioVal(r.fb));
+    if (!b.igNA) igS.push(radioVal(r.ig));
+    if (!b.ytNA) ytS.push(radioVal(r.yt));
+  });
+  const fb=calcPct(fbS),ig=calcPct(igS),yt=calcPct(ytS);
+  const v=[fb,ig,yt].filter(x=>x!==null);
+  const gen = v.length ? Math.round(v.reduce((a,b)=>a+b,0)/v.length) : null;
+  return {fb,ig,yt,general:gen};
+}
+
+function renderResumen() {
+  let html = '<div class="cong-list"><div class="cong-header" style="display:grid;grid-template-columns:auto 1fr repeat(4,80px) 100px;gap:8px"><span>#</span><span>Congregación</span><span>FB</span><span>IG</span><span>YT</span><span>General</span><span>Estado</span></div>';
+  congList.forEach((cong, i) => {
+    initState(cong);
+    const s = getCongScore(cong);
+    const est = estadoLabel(s.general);
+    const bar = s.general !== null ? `<div class="progress-bar"><div class="progress-fill" style="width:${s.general}%;background:${s.general>=80?'var(--fill-success)':s.general>=60?'var(--fill-warning)':'var(--fill-danger)'}"></div></div>` : '';
+    html += `<div class="cong-row"><span style="color:var(--text-muted);font-size:12px">${i+1}</span><span style="font-weight:500">${cong}</span><span>${s.fb!==null?s.fb+'%':'—'}</span><span>${s.ig!==null?s.ig+'%':'—'}</span><span>${s.yt!==null?s.yt+'%':'—'}</span><div>${bar}<span style="font-size:12px;color:var(--text-secondary);margin-top:2px;display:block">${s.general!==null?s.general+'%':'Sin datos'}</span></div><span class="score-badge ${est.cls}">${est.txt}</span></div>`;
+  });
+  html += '</div>';
+
+  const all = congList.map(c => getCongScore(c).general).filter(x=>x!==null);
+  if (all.length) {
+    const prom = Math.round(all.reduce((a,b)=>a+b,0)/all.length);
+    const altos = all.filter(x=>x>=80).length;
+    const medios = all.filter(x=>x>=60&&x<80).length;
+    const bajos = all.filter(x=>x<60).length;
+    html += `<div class="summary-grid" style="margin-top:1rem">
+      <div class="metric"><div class="label">Promedio distrital</div><div class="value">${prom}%</div></div>
+      <div class="metric"><div class="label">Cumplimiento alto</div><div class="value" style="color:var(--text-success)">${altos}</div><div class="sub">congregaciones ≥80%</div></div>
+      <div class="metric"><div class="label">Plan de mejora</div><div class="value" style="color:var(--text-warning)">${medios}</div><div class="sub">60–79%</div></div>
+      <div class="metric"><div class="label">Intervención urgente</div><div class="value" style="color:var(--text-danger)">${bajos}</div><div class="sub">menos de 60%</div></div>
+    </div>`;
+  }
+  document.getElementById('resumen-content').innerHTML = html;
+}
+
+async function saveToDB() {
+  try { await window.storage.set('auditoria-state', JSON.stringify(state)); } catch(e) {}
+  try { await window.storage.set('auditoria-congs', JSON.stringify(congList)); } catch(e) {}
+}
+
+async function loadFromDB() {
+  try {
+    const r = await window.storage.get('auditoria-state');
+    if (r) { const s = JSON.parse(r.value); Object.assign(state, s); }
+  } catch(e) {}
+  try {
+    const r = await window.storage.get('auditoria-congs');
+    if (r) {
+      const saved = JSON.parse(r.value);
+      saved.forEach(c => { if (!congList.includes(c)) { congList.push(c); const sel=document.getElementById('cong-selector'); const o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); }});
+    }
+  } catch(e) {}
+}
+
+function exportarJSON() {
+  const data = {exportado: new Date().toISOString(), congregaciones: {}};
+  congList.forEach(c => {
+    initState(c);
+    const s = getCongScore(c);
+    data.congregaciones[c] = { meta: state[c].meta, puntajes: s, respuestas: state[c].respuestas };
+  });
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'IPUC_D34_Auditoria_'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+}
+
+(async () => {
+  await loadFromDB();
+  congList.forEach(c => initState(c));
+  loadMeta();
+  renderCriterios();
+})();
+</script>
